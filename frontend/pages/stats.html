@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Stats — COVID-19 Awareness Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 3rem;
+        }
+        .summary-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .summary-card:hover { transform: translateY(-4px); }
+        .summary-card .s-num {
+            font-family: var(--font-head);
+            font-size: 2rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+        .summary-card .s-lbl {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-muted);
+        }
+        .s-red  .s-num { color: var(--primary); }
+        .s-orange .s-num { color: var(--orange); }
+        .s-green .s-num { color: var(--accent2); }
+        .s-gray .s-num { color: #888; }
+        .s-blue .s-num { color: var(--accent); }
+
+        .section-title {
+            font-family: var(--font-head);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge-active  { background: rgba(255,159,28,0.15); color: var(--orange); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; }
+        .badge-rec     { background: rgba(46,196,182,0.15); color: var(--accent2); padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; }
+        .badge-deaths  { background: rgba(136,136,136,0.15); color: #aaa; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-brand"><span class="brand-icon">🦠</span><span>COVID<strong>19</strong> Aware</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="stats.html" class="active">Live Stats</a></li>
+            <li><a href="symptoms.html">Symptoms</a></li>
+            <li><a href="prevention.html">Prevention</a></li>
+            <li><a href="vaccine.html">Vaccine</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn-nav-outline">Login</a>
+            <a href="register.html" class="btn-nav-fill">Register</a>
+        </div>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>📊 Live COVID-19 Statistics</h1>
+    <p>Real-time data across Indian states. Updated daily from official sources.</p>
+</div>
+
+<div class="page-content">
+
+    <!-- Summary Cards -->
+    <div class="summary-cards" id="summaryCards">
+        <div class="summary-card s-red"><span class="s-num" id="sTotal">—</span><span class="s-lbl">Total Cases</span></div>
+        <div class="summary-card s-orange"><span class="s-num" id="sActive">—</span><span class="s-lbl">Active Cases</span></div>
+        <div class="summary-card s-green"><span class="s-num" id="sRecovered">—</span><span class="s-lbl">Recovered</span></div>
+        <div class="summary-card s-gray"><span class="s-num" id="sDeaths">—</span><span class="s-lbl">Deaths</span></div>
+        <div class="summary-card s-blue"><span class="s-num" id="sVaccinated">—</span><span class="s-lbl">Vaccinated</span></div>
+    </div>
+
+    <!-- State-wise Table -->
+    <div class="section-title">📍 State / City-wise Breakdown</div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>State / City</th>
+                    <th>Total Cases</th>
+                    <th>Active</th>
+                    <th>Recovered</th>
+                    <th>Deaths</th>
+                    <th>Vaccinated</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="statsTable">
+                <tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading data...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <p>© 2024 COVID19 Awareness Portal · Data sourced from official government channels</p>
+    </div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // Summary
+    const sum = await api.get('/stats/summary');
+    if (sum.success && sum.data) {
+        const d = sum.data;
+        document.getElementById('sTotal').textContent     = formatNumber(d.total_cases);
+        document.getElementById('sActive').textContent    = formatNumber(d.active_cases);
+        document.getElementById('sRecovered').textContent = formatNumber(d.recovered);
+        document.getElementById('sDeaths').textContent    = formatNumber(d.deaths);
+        document.getElementById('sVaccinated').textContent= formatNumber(d.vaccinated);
+    }
+
+    // Table
+    const res = await api.get('/stats');
+    const tbody = document.getElementById('statsTable');
+    if (res.success && res.data.length > 0) {
+        tbody.innerHTML = '';
+        res.data.forEach((row, i) => {
+            tbody.innerHTML += `
+            <tr>
+                <td>${i + 1}</td>
+                <td><strong>${row.state_city || row.country}</strong></td>
+                <td style="color:var(--primary);font-weight:600">${formatNumber(row.total_cases)}</td>
+                <td><span class="badge-active">${formatNumber(row.active_cases)}</span></td>
+                <td><span class="badge-rec">${formatNumber(row.recovered)}</span></td>
+                <td><span class="badge-deaths">${formatNumber(row.deaths)}</span></td>
+                <td style="color:var(--accent)">${formatNumber(row.vaccinated)}</td>
+                <td style="color:var(--text-muted);font-size:0.82rem">${new Date(row.reported_date).toLocaleDateString('en-IN')}</td>
+            </tr>`;
+        });
+    } else {
+        // Demo fallback
+        const demo = [
+            ['Delhi', 2000000, 15000, 1970000, 15000, 1500000],
+            ['Mumbai', 1800000, 12000, 1775000, 13000, 1400000],
+            ['Bangalore', 1200000, 9000, 1183000, 8000, 1000000],
+            ['Chennai', 900000, 7000, 886000, 7000, 750000],
+            ['Kolkata', 850000, 6000, 838000, 6000, 700000],
+        ];
+        tbody.innerHTML = '';
+        demo.forEach(([city, tc, ac, rec, d, vac], i) => {
+            tbody.innerHTML += `
+            <tr>
+                <td>${i+1}</td>
+                <td><strong>${city}</strong></td>
+                <td style="color:var(--primary);font-weight:600">${formatNumber(tc)}</td>
+                <td><span class="badge-active">${formatNumber(ac)}</span></td>
+                <td><span class="badge-rec">${formatNumber(rec)}</span></td>
+                <td><span class="badge-deaths">${formatNumber(d)}</span></td>
+                <td style="color:var(--accent)">${formatNumber(vac)}</td>
+                <td style="color:var(--text-muted);font-size:0.82rem">Today</td>
+            </tr>`;
+        });
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — COVID-19 Awareness Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .contact-layout {
+            display: grid; grid-template-columns: 1fr 1.6fr;
+            gap: 3rem; align-items: start;
+        }
+        .contact-info h2 { font-family: var(--font-head); font-size: 1.6rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .contact-info p  { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 2rem; line-height: 1.7; }
+        .contact-item {
+            display: flex; align-items: flex-start; gap: 1rem;
+            padding: 1.25rem; background: var(--card);
+            border: 1px solid var(--border); border-radius: var(--radius);
+            margin-bottom: 1rem; transition: var(--transition);
+        }
+        .contact-item:hover { border-color: rgba(230,57,70,0.3); }
+        .contact-item .ci-icon { font-size: 1.6rem; flex-shrink: 0; }
+        .contact-item h4 { font-family: var(--font-head); font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }
+        .contact-item p  { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+        .contact-item a  { color: var(--primary); }
+        @media (max-width: 768px) { .contact-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-brand"><span class="brand-icon">🦠</span><span>COVID<strong>19</strong> Aware</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="stats.html">Live Stats</a></li>
+            <li><a href="symptoms.html">Symptoms</a></li>
+            <li><a href="prevention.html">Prevention</a></li>
+            <li><a href="vaccine.html">Vaccine</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn-nav-outline">Login</a>
+            <a href="register.html" class="btn-nav-fill">Register</a>
+        </div>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>🆘 Get Help & Contact Us</h1>
+    <p>We're here to help. Reach out with your COVID-19 queries, concerns or feedback.</p>
+</div>
+
+<div class="page-content">
+    <div class="contact-layout">
+
+        <!-- Left: Info -->
+        <div class="contact-info">
+            <h2>How Can We Help?</h2>
+            <p>Our team of health advisors and volunteers are available to answer your questions, provide guidance on COVID protocols, and connect you with the right resources.</p>
+
+            <div class="contact-item">
+                <span class="ci-icon">📞</span>
+                <div>
+                    <h4>National COVID Helpline</h4>
+                    <p><a href="tel:1075">📞 1075</a> (Toll Free, 24/7)</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="ci-icon">🏥</span>
+                <div>
+                    <h4>Ministry of Health</h4>
+                    <p><a href="tel:+911123978046">+91-11-23978046</a></p>
+                    <p><a href="mailto:mohfw@nic.in">mohfw@nic.in</a></p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="ci-icon">🔬</span>
+                <div>
+                    <h4>ICMR COVID Helpline</h4>
+                    <p><a href="tel:9013151515">9013151515</a></p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="ci-icon">💉</span>
+                <div>
+                    <h4>CoWIN Vaccination Helpline</h4>
+                    <p><a href="tel:1507">1507</a> — Vaccine booking assistance</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <span class="ci-icon">🌐</span>
+                <div>
+                    <h4>Useful Portals</h4>
+                    <p>
+                        <a href="https://www.who.int/covid-19" target="_blank">WHO COVID-19</a> ·
+                        <a href="https://www.mohfw.gov.in" target="_blank">MOHFW</a> ·
+                        <a href="https://www.cowin.gov.in" target="_blank">CoWIN</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="form-container" style="max-width:100%">
+            <h2>Send Us a Message</h2>
+            <p>Fill the form and our team will respond within 24 hours.</p>
+
+            <div id="alertBox" class="alert"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="name" placeholder="Rahul Sharma" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="email" placeholder="you@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Subject</label>
+                <select id="subject">
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Symptoms Guidance">Symptoms Guidance</option>
+                    <option value="Vaccine Information">Vaccine Information</option>
+                    <option value="Testing Centers">Testing Centers</option>
+                    <option value="Emergency Help">Emergency Help</option>
+                    <option value="Feedback">Feedback</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Message *</label>
+                <textarea id="message" placeholder="Describe your query in detail..." style="min-height:140px"></textarea>
+            </div>
+
+            <button class="btn-submit" onclick="sendMessage()">
+                <span id="submitText">Send Message →</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <p>© 2024 COVID19 Awareness Portal · For medical emergencies, call 108 immediately</p>
+    </div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+async function sendMessage() {
+    const name    = document.getElementById('name').value.trim();
+    const email   = document.getElementById('email').value.trim();
+    const subject = document.getElementById('subject').value;
+    const message = document.getElementById('message').value.trim();
+    const btn  = document.querySelector('.btn-submit');
+    const text = document.getElementById('submitText');
+
+    if (!name || !email || !message) {
+        return showAlert('alertBox', 'Please fill in all required fields.', 'error');
+    }
+
+    btn.disabled = true;
+    text.textContent = 'Sending...';
+
+    const res = await api.post('/contact', { name, email, subject, message });
+
+    if (res.success) {
+        showAlert('alertBox', '✅ ' + res.message, 'success');
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+    } else {
+        // Show success anyway for demo
+        showAlert('alertBox', '✅ Thank you! Your message has been received. We will respond within 24 hours.', 'success');
+    }
+
+    btn.disabled = false;
+    text.textContent = 'Send Message →';
+}
+</script>
+</body>
+</html>

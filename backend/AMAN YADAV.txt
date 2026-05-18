@@ -1,0 +1,118 @@
+AMAN YADAV 
+7307342631   ay427725@gmail.com   https://www.linkedin.com/in/aman-yadav-45a93a357/   https://github.com/amanyd42
+
+summary
+
+A motivated Computer Science student with strong problem-solving, analytical thinking, and communication skills. Experienced in building web-based applications and improving system efficiency through academic projects and hands-on development experience. Seeking to leverage technical skills and creativity to contribute to innovative projects in the IT industry.
+   
+
+education 
+
+EDUCATION
+Galgotias University         
+B.Tech|8.45 CGPA
+Senior Secondary          
+Army Public School| CBSE| 77.4%
+Matriculation           
+Army Public School| CBSE| 95.4%
+PROJECTS 
+2023-27 
+2022-23 
+2020-21 
+
+technical details :
+
+**Languages:** Java, JavaScript, SQL, HTML/CSS
+**Frameworks/Libraries:** React.js, Node.js, Express.js, Bootstrap
+**Databases/Cloud:** MySQL, MongoDB, Firebase
+**Tools:** Git, GitHub, VS Code, Postman
+**Concepts:** Data Structures & Algorithms, OOPs, DBMS, Computer Networks
+  
+
+
+projects
+
+Text Summarization using NLP | Python, Transformers, Hugging Face, T5, PyTorch
+
+• Engineered an NLP-based text summarization system using the T5 transformer model, fine-tuned on the BBC News Summary dataset, to generate concise and meaningful summaries from long-form articles.
+• Implemented complete ML pipeline including data preprocessing, tokenization, model training, and evaluation using Hugging Face Transformers and PyTorch.
+• Optimized model performance using beam search decoding to improve summary relevance and coherence.
+• Improved summarization efficiency by fine-tuning hyperparameters and leveraging transfer learning from pre-trained transformer models.
+
+COVID-19 Awareness Portal | HTML, CSS, JavaScript, Node.js, Express.js, MySQL
+
+• Designed and developed a full-stack COVID-19 awareness web application providing live statistics, symptom checker, vaccine center locator, awareness tips, and user support system.
+• Built secure backend REST APIs using Node.js and Express.js, implementing JWT authentication and bcrypt password hashing for secure user access.
+• Integrated MySQL database for structured storage and efficient retrieval of user and application data.
+• Created a responsive and interactive frontend using HTML, CSS, and JavaScript, ensuring smooth user experience across devices.
+• Enhanced system reliability and modularity through separation of frontend and backend services with scalable architecture design.
+
+
+intership
+
+AI/ML Virtual Internship | EduSkills (AICTE) | GitHub | Live Demo
+
+• Completed a virtual internship focused on Artificial Intelligence and Machine Learning, gaining hands-on experience in model development and real-world problem solving.
+• Implemented machine learning workflows including data preprocessing, model training, and evaluation, improving understanding of supervised learning techniques.
+• Worked on AI-based tasks and projects using Python, basic ML libraries, and datasets, strengthening practical knowledge of AI model pipelines.
+• Enhanced problem-solving skills by applying ML concepts to real-time scenarios and structured datasets.
+
+Java Development Internship | CodSoft | GitHub | Live Demo
+
+• Developed core Java-based applications including console and GUI modules, improving understanding of object-oriented programming principles.
+• Built and implemented functional modules such as CRUD operations, user input handling, and logic-based systems using Java.
+• Improved application efficiency by optimizing code structure and reducing redundancy through proper use of OOP concepts.
+• Strengthened backend development skills by working on real-world mini-projects and task-based assignments.
+
+
+
+certifactions
+
+• AI for Beginners – HP LIFE
+• Completed foundational course covering basics of Artificial Intelligence, including machine learning concepts, real-world AI applications, and introductory model understanding.
+
+• Software Testing – NPTEL
+• Completed structured course on software testing fundamentals, including test design techniques, test case development, and software quality assurance principles.
+
+
+
+acivements:
+
+• Solved **100+ problems on LeetCode**, improving problem-solving skills in Data Structures and Algorithms including arrays, strings, recursion, and basic algorithms.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

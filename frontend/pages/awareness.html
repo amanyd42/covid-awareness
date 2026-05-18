@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awareness Tips — COVID-19 Awareness Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .filter-tabs {
+            display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem;
+        }
+        .filter-tab {
+            padding: 0.4rem 1rem; border-radius: 100px; font-size: 0.85rem;
+            border: 1px solid var(--border); background: var(--card);
+            color: var(--text-muted); cursor: pointer; transition: var(--transition);
+        }
+        .filter-tab:hover { border-color: var(--primary); color: var(--primary); }
+        .filter-tab.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-brand"><span class="brand-icon">🦠</span><span>COVID<strong>19</strong> Aware</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="stats.html">Live Stats</a></li>
+            <li><a href="symptoms.html">Symptoms</a></li>
+            <li><a href="prevention.html">Prevention</a></li>
+            <li><a href="vaccine.html">Vaccine</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn-nav-outline">Login</a>
+            <a href="register.html" class="btn-nav-fill">Register</a>
+        </div>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>📰 Awareness & Health Tips</h1>
+    <p>Expert-verified information on COVID-19 prevention, symptoms, vaccination, and mental wellness.</p>
+</div>
+
+<div class="page-content">
+    <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterTips('All', this)">All</button>
+        <button class="filter-tab" onclick="filterTips('Prevention', this)">🛡️ Prevention</button>
+        <button class="filter-tab" onclick="filterTips('Symptoms', this)">🌡️ Symptoms</button>
+        <button class="filter-tab" onclick="filterTips('Vaccination', this)">💉 Vaccination</button>
+        <button class="filter-tab" onclick="filterTips('Mental Health', this)">🧠 Mental Health</button>
+        <button class="filter-tab" onclick="filterTips('General', this)">📋 General</button>
+    </div>
+
+    <div class="tips-grid" id="tipsGrid">
+        <div class="tip-card skeleton" style="min-height:180px"></div>
+        <div class="tip-card skeleton" style="min-height:180px"></div>
+        <div class="tip-card skeleton" style="min-height:180px"></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <p>© 2024 COVID19 Awareness Portal · Information sourced from WHO, ICMR & Ministry of Health</p>
+    </div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+let allTips = [];
+const catIcons = { Prevention: '🛡️', Symptoms: '🌡️', Vaccination: '💉', 'Mental Health': '🧠', General: '📋' };
+const fallbackTips = [
+    { category: 'Prevention', title: 'Wear Your Mask Correctly', content: 'Always wear a mask that covers both nose and mouth. N95 masks offer better protection. Avoid touching the mask while wearing it and replace regularly.' },
+    { category: 'Prevention', title: 'Hand Hygiene Saves Lives', content: 'Wash your hands frequently with soap and water for at least 20 seconds. Use hand sanitizer with at least 60% alcohol when soap is not available.' },
+    { category: 'Prevention', title: 'Maintain Social Distance', content: 'Keep at least 6 feet distance from others in public spaces. Avoid crowded indoor areas with poor ventilation.' },
+    { category: 'Symptoms', title: 'Recognize COVID-19 Symptoms', content: 'Common symptoms include fever, dry cough, fatigue, loss of taste or smell, sore throat, and difficulty breathing. Seek help if symptoms worsen.' },
+    { category: 'Symptoms', title: 'When to Seek Emergency Help', content: 'Go to the ER if you experience difficulty breathing, persistent chest pain or pressure, confusion, inability to stay awake, or bluish lips.' },
+    { category: 'Vaccination', title: 'Get Vaccinated Today', content: 'COVID-19 vaccines are safe and effective. They reduce the risk of severe illness, hospitalization, and death. Two doses plus booster provides optimal protection.' },
+    { category: 'Vaccination', title: 'Vaccine Side Effects Are Normal', content: 'You may experience soreness, redness, fatigue, headache, or mild fever after vaccination. These are normal signs your immune system is responding.' },
+    { category: 'Mental Health', title: 'Take Care of Your Mental Health', content: 'The pandemic can cause anxiety and stress. Stay connected with loved ones, follow a routine, limit news consumption, and seek professional help if needed.' },
+    { category: 'Mental Health', title: 'Help Children Cope', content: 'Children may feel scared or confused. Talk to them honestly using age-appropriate language, maintain routines, and reassure them they are safe.' },
+    { category: 'General', title: 'Stay Informed from Trusted Sources', content: 'Get COVID-19 information only from trusted sources: WHO, ICMR, Ministry of Health. Avoid sharing unverified news on social media.' },
+];
+
+async function loadTips() {
+    const res = await api.get('/tips');
+    allTips = (res.success && res.data.length > 0) ? res.data : fallbackTips;
+    renderTips(allTips);
+}
+
+function renderTips(tips) {
+    const grid = document.getElementById('tipsGrid');
+    if (!tips.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted)">No tips found for this category.</p>';
+        return;
+    }
+    grid.innerHTML = '';
+    tips.forEach(tip => {
+        const catClass = 'cat-' + tip.category.replace(' ', '');
+        const icon = catIcons[tip.category] || '📋';
+        grid.innerHTML += `
+        <div class="tip-card">
+            <span class="tip-category ${catClass}">${icon} ${tip.category}</span>
+            <h4>${tip.title}</h4>
+            <p>${tip.content}</p>
+        </div>`;
+    });
+}
+
+function filterTips(cat, btn) {
+    document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = cat === 'All' ? allTips : allTips.filter(t => t.category === cat);
+    renderTips(filtered);
+}
+
+document.addEventListener('DOMContentLoaded', loadTips);
+</script>
+</body>
+</html>

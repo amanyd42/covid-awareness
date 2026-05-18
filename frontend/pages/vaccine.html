@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaccination Centers — COVID-19 Awareness Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .centers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .center-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.75rem;
+            transition: var(--transition);
+        }
+        .center-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(46,196,182,0.3);
+            box-shadow: 0 12px 32px rgba(46,196,182,0.1);
+        }
+        .center-name {
+            font-family: var(--font-head);
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+        .center-address {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+        .center-meta {
+            display: flex; flex-direction: column; gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+        .center-meta span {
+            font-size: 0.82rem; color: var(--text-muted);
+        }
+        .center-meta strong { color: var(--text); }
+        .vaccines-tag {
+            display: inline-block;
+            background: rgba(46,196,182,0.1);
+            border: 1px solid rgba(46,196,182,0.25);
+            color: var(--accent2);
+            padding: 0.25rem 0.65rem; border-radius: 6px;
+            font-size: 0.75rem; margin: 0.15rem;
+        }
+        .active-badge {
+            display: inline-block; padding: 0.2rem 0.6rem;
+            background: rgba(46,196,182,0.15); color: var(--accent2);
+            border-radius: 6px; font-size: 0.75rem; font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-brand"><span class="brand-icon">🦠</span><span>COVID<strong>19</strong> Aware</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="stats.html">Live Stats</a></li>
+            <li><a href="symptoms.html">Symptoms</a></li>
+            <li><a href="prevention.html">Prevention</a></li>
+            <li><a href="vaccine.html" class="active">Vaccine</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn-nav-outline">Login</a>
+            <a href="register.html" class="btn-nav-fill">Register</a>
+        </div>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>💉 Vaccination Centers</h1>
+    <p>Find COVID-19 vaccination centers near you. Filter by city to locate the closest center.</p>
+</div>
+
+<div class="page-content">
+
+    <!-- Info Strip -->
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:2.5rem">
+        <div style="flex:1;min-width:200px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center">
+            <div style="font-size:1.8rem;font-family:var(--font-head);font-weight:700;color:var(--accent2)" id="centerCount">—</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Active Centers</div>
+        </div>
+        <div style="flex:1;min-width:200px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center">
+            <div style="font-size:1.8rem;font-family:var(--font-head);font-weight:700;color:var(--accent)">Free</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Government Vaccination</div>
+        </div>
+        <div style="flex:1;min-width:200px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center">
+            <div style="font-size:1.8rem;font-family:var(--font-head);font-weight:700;color:var(--orange)">3</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em">Vaccine Types Available</div>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-bar">
+        <input type="text" id="citySearch" placeholder="Search by city (e.g. Delhi, Mumbai)..." onkeyup="filterCenters()">
+        <button onclick="filterCenters()">🔍 Search</button>
+        <button onclick="loadCenters('')" style="background:var(--bg3);color:var(--text);border:1px solid var(--border)">Reset</button>
+    </div>
+
+    <div class="centers-grid" id="centersGrid">
+        <div class="center-card skeleton" style="min-height:220px"></div>
+        <div class="center-card skeleton" style="min-height:220px"></div>
+        <div class="center-card skeleton" style="min-height:220px"></div>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <p>© 2024 COVID19 Awareness Portal · For official bookings visit <a href="https://www.cowin.gov.in" target="_blank" style="color:var(--primary)">CoWIN Portal</a></p>
+    </div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+let allCenters = [];
+
+async function loadCenters(city = '') {
+    const grid = document.getElementById('centersGrid');
+    const url = city ? `/centers?city=${encodeURIComponent(city)}` : '/centers';
+    const res = await api.get(url);
+
+    if (res.success && res.data.length > 0) {
+        allCenters = res.data;
+        renderCenters(allCenters);
+        document.getElementById('centerCount').textContent = allCenters.length;
+    } else {
+        // Fallback demo data
+        allCenters = [
+            { center_name: 'AIIMS Vaccination Hub', address: 'Ansari Nagar East, New Delhi', city: 'Delhi', state: 'Delhi', contact_number: '011-26588500', vaccines_available: 'Covishield, Covaxin, Corbevax', working_hours: '9:00 AM - 5:00 PM' },
+            { center_name: 'Safdarjung Hospital', address: 'Safdarjung Enclave, New Delhi', city: 'Delhi', state: 'Delhi', contact_number: '011-26165060', vaccines_available: 'Covishield, Covaxin', working_hours: '8:00 AM - 4:00 PM' },
+            { center_name: 'KEM Hospital', address: 'Acharya Donde Marg, Parel, Mumbai', city: 'Mumbai', state: 'Maharashtra', contact_number: '022-24107000', vaccines_available: 'Covaxin, Corbevax', working_hours: '9:00 AM - 6:00 PM' },
+            { center_name: 'Apollo Hospitals', address: '21, Greams Lane, Off Greams Road, Chennai', city: 'Chennai', state: 'Tamil Nadu', contact_number: '044-28296000', vaccines_available: 'Covishield, mRNA vaccine', working_hours: '8:00 AM - 8:00 PM' },
+        ];
+        renderCenters(allCenters);
+        document.getElementById('centerCount').textContent = allCenters.length;
+    }
+}
+
+function renderCenters(centers) {
+    const grid = document.getElementById('centersGrid');
+    if (!centers.length) {
+        grid.innerHTML = '<p style="color:var(--text-muted);padding:2rem">No vaccination centers found for this city.</p>';
+        return;
+    }
+    grid.innerHTML = '';
+    centers.forEach(c => {
+        const vaccines = (c.vaccines_available || '').split(',').map(v => `<span class="vaccines-tag">${v.trim()}</span>`).join('');
+        grid.innerHTML += `
+        <div class="center-card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:0.5rem">
+                <span class="active-badge">✅ Active</span>
+            </div>
+            <div class="center-name">💉 ${c.center_name}</div>
+            <div class="center-address">📍 ${c.address}, ${c.city}</div>
+            <div class="center-meta">
+                <span>📞 <strong>${c.contact_number || 'N/A'}</strong></span>
+                <span>⏰ <strong>${c.working_hours || 'N/A'}</strong></span>
+                <span>🏥 <strong>${c.state || ''}</strong></span>
+            </div>
+            <div>${vaccines}</div>
+        </div>`;
+    });
+}
+
+function filterCenters() {
+    const q = document.getElementById('citySearch').value.toLowerCase();
+    if (!q) { renderCenters(allCenters); return; }
+    const filtered = allCenters.filter(c =>
+        (c.city || '').toLowerCase().includes(q) ||
+        (c.center_name || '').toLowerCase().includes(q) ||
+        (c.state || '').toLowerCase().includes(q)
+    );
+    renderCenters(filtered);
+}
+
+document.addEventListener('DOMContentLoaded', () => loadCenters());
+</script>
+</body>
+</html>

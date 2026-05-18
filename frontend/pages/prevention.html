@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prevention — COVID-19 Awareness Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .prevention-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem; margin-bottom: 3rem;
+        }
+        .prev-card {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 2rem;
+            transition: var(--transition);
+        }
+        .prev-card:hover { transform: translateY(-5px); }
+        .prev-card .p-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+        .prev-card h3 { font-family: var(--font-head); font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+        .prev-card p  { font-size: 0.88rem; color: var(--text-muted); line-height: 1.65; }
+        .prev-card ul { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; padding-left: 1rem; }
+        .prev-card ul li { font-size: 0.85rem; color: var(--text-muted); }
+        .myth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 3rem; }
+        .myth-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+        .myth-header { padding: 0.75rem 1.25rem; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+        .myth-header.myth  { background: rgba(230,57,70,0.15); color: var(--primary); }
+        .myth-header.fact  { background: rgba(46,196,182,0.15); color: var(--accent2); }
+        .myth-body { padding: 1rem 1.25rem; font-size: 0.88rem; color: var(--text-muted); }
+        @media (max-width: 600px) { .myth-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-brand"><span class="brand-icon">🦠</span><span>COVID<strong>19</strong> Aware</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="stats.html">Live Stats</a></li>
+            <li><a href="symptoms.html">Symptoms</a></li>
+            <li><a href="prevention.html" class="active">Prevention</a></li>
+            <li><a href="vaccine.html">Vaccine</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn-nav-outline">Login</a>
+            <a href="register.html" class="btn-nav-fill">Register</a>
+        </div>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>🛡️ Prevention Guidelines</h1>
+    <p>WHO and ICMR-recommended steps to protect yourself and your community from COVID-19.</p>
+</div>
+
+<div class="page-content">
+
+    <!-- Prevention Cards -->
+    <div class="section-title" style="font-family:var(--font-head);font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        🔑 Core Prevention Measures
+    </div>
+
+    <div class="prevention-cards">
+        <div class="prev-card" style="border-color:rgba(230,57,70,0.2)">
+            <div class="p-icon">😷</div>
+            <h3>Wear a Face Mask</h3>
+            <p>Masks are one of the most effective tools against COVID-19. Use them correctly:</p>
+            <ul>
+                <li>Choose N95, KN95, or surgical masks</li>
+                <li>Cover both nose and mouth completely</li>
+                <li>Never share masks with others</li>
+                <li>Replace disposable masks daily</li>
+                <li>Wash reusable masks after each use</li>
+            </ul>
+        </div>
+        <div class="prev-card" style="border-color:rgba(46,196,182,0.2)">
+            <div class="p-icon">🧼</div>
+            <h3>Hand Hygiene</h3>
+            <p>Regular handwashing is crucial to stop the virus from spreading through contact.</p>
+            <ul>
+                <li>Wash with soap for at least 20 seconds</li>
+                <li>Use sanitizer with ≥60% alcohol</li>
+                <li>Wash before eating or cooking</li>
+                <li>Wash after coughing or sneezing</li>
+                <li>Avoid touching face, especially eyes/nose</li>
+            </ul>
+        </div>
+        <div class="prev-card" style="border-color:rgba(69,123,157,0.2)">
+            <div class="p-icon">↔️</div>
+            <h3>Social Distancing</h3>
+            <p>The virus travels through droplets expelled when people talk, cough, or sneeze.</p>
+            <ul>
+                <li>Maintain at least 6 feet from others</li>
+                <li>Avoid crowded indoor spaces</li>
+                <li>Choose outdoor over indoor gatherings</li>
+                <li>Limit gatherings to small groups</li>
+                <li>Work from home when possible</li>
+            </ul>
+        </div>
+        <div class="prev-card" style="border-color:rgba(255,159,28,0.2)">
+            <div class="p-icon">🏠</div>
+            <h3>Self-Isolation</h3>
+            <p>If you feel unwell or test positive, isolating prevents spreading to others.</p>
+            <ul>
+                <li>Stay home if you have any symptoms</li>
+                <li>Use a separate room and bathroom if possible</li>
+                <li>Wear a mask around household members</li>
+                <li>Disinfect shared surfaces frequently</li>
+                <li>Isolate for at least 5 days after symptoms</li>
+            </ul>
+        </div>
+        <div class="prev-card" style="border-color:rgba(123,47,255,0.2)">
+            <div class="p-icon">💉</div>
+            <h3>Get Vaccinated</h3>
+            <p>Vaccines are the best tool to end the pandemic. They're safe and highly effective.</p>
+            <ul>
+                <li>Get both primary doses on schedule</li>
+                <li>Take booster shots when eligible</li>
+                <li>Encourage family and friends to vaccinate</li>
+                <li>Vaccines reduce severe illness by 90%+</li>
+                <li>Find centers at <a href="vaccine.html" style="color:var(--primary)">our vaccine page</a></li>
+            </ul>
+        </div>
+        <div class="prev-card" style="border-color:rgba(46,196,182,0.2)">
+            <div class="p-icon">🌬️</div>
+            <h3>Improve Ventilation</h3>
+            <p>COVID-19 spreads through airborne particles. Good air flow reduces risk indoors.</p>
+            <ul>
+                <li>Open windows and doors whenever possible</li>
+                <li>Use air purifiers with HEPA filters</li>
+                <li>Avoid AC rooms without fresh air intake</li>
+                <li>Meet outdoors when possible</li>
+                <li>Run fans to circulate air</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Myths vs Facts -->
+    <div class="section-title" style="font-family:var(--font-head);font-size:1.3rem;font-weight:700;margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1px solid var(--border)">
+        ❌✅ Myths vs Facts
+    </div>
+    <div class="myth-grid">
+        <div class="myth-card">
+            <div class="myth-header myth">❌ Myth</div>
+            <div class="myth-body">Wearing a mask causes oxygen deficiency or CO₂ poisoning.</div>
+        </div>
+        <div class="myth-card">
+            <div class="myth-header fact">✅ Fact</div>
+            <div class="myth-body">Masks do not cause CO₂ buildup. Medical professionals wear masks for hours safely.</div>
+        </div>
+        <div class="myth-card">
+            <div class="myth-header myth">❌ Myth</div>
+            <div class="myth-body">COVID-19 vaccines alter your DNA permanently.</div>
+        </div>
+        <div class="myth-card">
+            <div class="myth-header fact">✅ Fact</div>
+            <div class="myth-body">mRNA vaccines do not enter the cell nucleus and cannot change your DNA. They are broken down within days.</div>
+        </div>
+        <div class="myth-card">
+            <div class="myth-header myth">❌ Myth</div>
+            <div class="myth-body">COVID-19 only affects the elderly. Young people are safe.</div>
+        </div>
+        <div class="myth-card">
+            <div class="myth-header fact">✅ Fact</div>
+            <div class="myth-body">Anyone can get COVID-19. Young people can experience severe symptoms and long COVID too.</div>
+        </div>
+        <div class="myth-card">
+            <div class="myth-header myth">❌ Myth</div>
+            <div class="myth-body">Hot weather kills the COVID-19 virus.</div>
+        </div>
+        <div class="myth-card">
+            <div class="myth-header fact">✅ Fact</div>
+            <div class="myth-body">COVID-19 has spread in hot and sunny climates. Temperature alone does not prevent transmission.</div>
+        </div>
+    </div>
+
+    <div style="text-align:center;margin-top:1rem">
+        <a href="contact.html" class="btn-primary">Have More Questions? Contact Us →</a>
+    </div>
+
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <p>© 2024 COVID19 Awareness Portal · Guidelines based on WHO & ICMR recommendations</p>
+    </div>
+</footer>
+
+<script src="../js/api.js"></script>
+</body>
+</html>

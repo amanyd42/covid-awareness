@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Awareness Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ══ NAVBAR ══════════════════════════════════════════ -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="nav-brand">
+            <span class="brand-icon">🦠</span>
+            <span>COVID<strong>19</strong> Aware</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="pages/stats.html">Live Stats</a></li>
+            <li><a href="pages/symptoms.html">Symptoms</a></li>
+            <li><a href="pages/prevention.html">Prevention</a></li>
+            <li><a href="pages/vaccine.html">Vaccine</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <a href="pages/login.html" class="btn-nav-outline">Login</a>
+            <a href="pages/register.html" class="btn-nav-fill">Register</a>
+        </div>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<!-- ══ HERO ════════════════════════════════════════════ -->
+<section class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span class="pulse-dot"></span> Live Updates Active
+        </div>
+        <h1 class="hero-title">
+            Stay Safe.<br>
+            <span class="accent">Stay Informed.</span><br>
+            Fight COVID-19.
+        </h1>
+        <p class="hero-subtitle">
+            Your trusted source for real-time COVID-19 data, prevention guidelines,
+            vaccine information, and community support across India.
+        </p>
+        <div class="hero-btns">
+            <a href="pages/stats.html" class="btn-primary">View Live Stats →</a>
+            <a href="pages/symptoms.html" class="btn-secondary">Check Symptoms</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="virus-ring ring-1"></div>
+        <div class="virus-ring ring-2"></div>
+        <div class="virus-ring ring-3"></div>
+        <div class="virus-core">
+            <span>🦠</span>
+        </div>
+    </div>
+</section>
+
+<!-- ══ LIVE STATS STRIP ════════════════════════════════ -->
+<section class="stats-strip">
+    <div class="stats-container" id="statsStrip">
+        <div class="stat-card-mini loading-pulse">
+            <span class="stat-icon red">🔴</span>
+            <div>
+                <div class="stat-num" id="totalCases">Loading...</div>
+                <div class="stat-lbl">Total Cases</div>
+            </div>
+        </div>
+        <div class="stat-card-mini loading-pulse">
+            <span class="stat-icon orange">🟠</span>
+            <div>
+                <div class="stat-num" id="activeCases">Loading...</div>
+                <div class="stat-lbl">Active Cases</div>
+            </div>
+        </div>
+        <div class="stat-card-mini loading-pulse">
+            <span class="stat-icon green">🟢</span>
+            <div>
+                <div class="stat-num" id="recovered">Loading...</div>
+                <div class="stat-lbl">Recovered</div>
+            </div>
+        </div>
+        <div class="stat-card-mini loading-pulse">
+            <span class="stat-icon gray">⚫</span>
+            <div>
+                <div class="stat-num" id="deaths">Loading...</div>
+                <div class="stat-lbl">Deaths</div>
+            </div>
+        </div>
+        <div class="stat-card-mini loading-pulse">
+            <span class="stat-icon blue">🔵</span>
+            <div>
+                <div class="stat-num" id="vaccinated">Loading...</div>
+                <div class="stat-lbl">Vaccinated</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FEATURE CARDS ══════════════════════════════════ -->
+<section class="features">
+    <div class="section-header">
+        <h2>Everything You Need To Know</h2>
+        <p>Comprehensive COVID-19 resources at your fingertips</p>
+    </div>
+    <div class="features-grid">
+        <a href="pages/symptoms.html" class="feature-card card-red">
+            <div class="card-icon">🌡️</div>
+            <h3>Check Symptoms</h3>
+            <p>Report and track your symptoms. Get guidance on whether you need medical help.</p>
+            <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/prevention.html" class="feature-card card-blue">
+            <div class="card-icon">🛡️</div>
+            <h3>Prevention Tips</h3>
+            <p>Evidence-based guidelines to protect yourself and your loved ones from COVID-19.</p>
+            <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/vaccine.html" class="feature-card card-green">
+            <div class="card-icon">💉</div>
+            <h3>Vaccination Centers</h3>
+            <p>Find nearby vaccination centers, check availability, and book appointments.</p>
+            <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/stats.html" class="feature-card card-purple">
+            <div class="card-icon">📊</div>
+            <h3>Live Statistics</h3>
+            <p>Real-time COVID-19 data across Indian states with visual charts and trends.</p>
+            <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/awareness.html" class="feature-card card-orange">
+            <div class="card-icon">📰</div>
+            <h3>Awareness Tips</h3>
+            <p>Latest health advisories, myths vs facts, and mental health support resources.</p>
+            <span class="card-arrow">→</span>
+        </a>
+        <a href="pages/contact.html" class="feature-card card-teal">
+            <div class="card-icon">🆘</div>
+            <h3>Get Help</h3>
+            <p>Reach our support team for COVID-related queries and emergency guidance.</p>
+            <span class="card-arrow">→</span>
+        </a>
+    </div>
+</section>
+
+<!-- ══ PREVENTION HIGHLIGHTS ══════════════════════════ -->
+<section class="prevention-highlights">
+    <div class="prevention-inner">
+        <div class="prev-text">
+            <h2>5 Key Steps to Stay Protected</h2>
+            <p>Follow these WHO-recommended guidelines every day.</p>
+            <ul class="prev-steps">
+                <li><span class="step-num">01</span> Wear a mask in public places and crowded areas</li>
+                <li><span class="step-num">02</span> Wash hands with soap for 20+ seconds frequently</li>
+                <li><span class="step-num">03</span> Maintain 6-feet distance from others</li>
+                <li><span class="step-num">04</span> Avoid touching face, eyes, nose, and mouth</li>
+                <li><span class="step-num">05</span> Get vaccinated and encourage others to do so</li>
+            </ul>
+            <a href="pages/prevention.html" class="btn-primary mt-1">Read Full Guide →</a>
+        </div>
+        <div class="prev-visual">
+            <div class="icon-grid">
+                <div class="ig-item"><span>😷</span><p>Mask Up</p></div>
+                <div class="ig-item"><span>🧼</span><p>Wash Hands</p></div>
+                <div class="ig-item"><span>↔️</span><p>Distance</p></div>
+                <div class="ig-item"><span>🏠</span><p>Stay Home</p></div>
+                <div class="ig-item"><span>💉</span><p>Vaccinate</p></div>
+                <div class="ig-item"><span>🌡️</span><p>Self-Test</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ TIPS SECTION ════════════════════════════════════ -->
+<section class="tips-section">
+    <div class="section-header">
+        <h2>Latest Awareness Tips</h2>
+        <p>Stay up to date with expert health advice</p>
+    </div>
+    <div class="tips-grid" id="tipsGrid">
+        <div class="tip-card skeleton"></div>
+        <div class="tip-card skeleton"></div>
+        <div class="tip-card skeleton"></div>
+    </div>
+    <div class="center-btn">
+        <a href="pages/awareness.html" class="btn-outline">View All Tips →</a>
+    </div>
+</section>
+
+<!-- ══ HELPLINE ════════════════════════════════════════ -->
+<section class="helpline">
+    <div class="helpline-inner">
+        <div class="helpline-text">
+            <h2>🆘 National COVID-19 Helpline</h2>
+            <p>24/7 support available across India. Don't hesitate to call.</p>
+        </div>
+        <div class="helpline-numbers">
+            <div class="hl-num">
+                <span class="hl-label">National Helpline</span>
+                <a href="tel:1075" class="hl-phone">📞 1075</a>
+            </div>
+            <div class="hl-num">
+                <span class="hl-label">Health Ministry</span>
+                <a href="tel:+911123978046" class="hl-phone">📞 +91-11-23978046</a>
+            </div>
+            <div class="hl-num">
+                <span class="hl-label">ICMR Helpline</span>
+                <a href="tel:9013151515" class="hl-phone">📞 9013151515</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════ -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="brand-icon">🦠</span>
+            <span>COVID<strong>19</strong> Aware</span>
+            <p>Providing accurate, timely COVID-19 information to protect communities across India.</p>
+        </div>
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="pages/stats.html">Live Stats</a></li>
+                <li><a href="pages/symptoms.html">Symptoms</a></li>
+                <li><a href="pages/vaccine.html">Vaccine Centers</a></li>
+            </ul>
+        </div>
+        <div class="footer-links">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="pages/prevention.html">Prevention</a></li>
+                <li><a href="pages/awareness.html">Awareness</a></li>
+                <li><a href="pages/contact.html">Get Help</a></li>
+                <li><a href="pages/register.html">Register</a></li>
+            </ul>
+        </div>
+        <div class="footer-contact">
+            <h4>Important Links</h4>
+            <ul>
+                <li><a href="https://www.who.int/covid-19" target="_blank">WHO COVID-19</a></li>
+                <li><a href="https://www.mohfw.gov.in" target="_blank">Ministry of Health</a></li>
+                <li><a href="https://www.cowin.gov.in" target="_blank">CoWIN Portal</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 COVID19 Awareness Portal. Built with ❤️ for public health. Data sourced from official government channels.</p>
+    </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

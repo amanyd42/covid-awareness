@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker — COVID-19 Awareness Portal</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        .result-box {
+            display: none; padding: 1.5rem; border-radius: var(--radius);
+            margin-top: 1.5rem; text-align: center;
+        }
+        .result-mild    { background: rgba(46,196,182,0.1);  border: 1px solid rgba(46,196,182,0.3); }
+        .result-moderate{ background: rgba(255,159,28,0.1);  border: 1px solid rgba(255,159,28,0.3); }
+        .result-severe  { background: rgba(230,57,70,0.1);   border: 1px solid rgba(230,57,70,0.3);  }
+        .result-box h3  { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: 0.5rem; }
+        .result-box p   { font-size: 0.9rem; color: var(--text-muted); }
+        .section-sep    { margin: 2rem 0; border: none; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="../index.html" class="nav-brand"><span class="brand-icon">🦠</span><span>COVID<strong>19</strong> Aware</span></a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="stats.html">Live Stats</a></li>
+            <li><a href="symptoms.html" class="active">Symptoms</a></li>
+            <li><a href="prevention.html">Prevention</a></li>
+            <li><a href="vaccine.html">Vaccine</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-auth" id="navAuth">
+            <a href="login.html" class="btn-nav-outline">Login</a>
+            <a href="register.html" class="btn-nav-fill">Register</a>
+        </div>
+        <button class="nav-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+</nav>
+
+<div class="page-hero">
+    <h1>🌡️ COVID-19 Symptom Checker</h1>
+    <p>Report your symptoms to help us track outbreaks and get personalised guidance.</p>
+</div>
+
+<div class="page-content">
+    <div class="form-container" style="max-width:720px">
+        <h2>Self-Assessment Form</h2>
+        <p>Fill in your details below. This information helps health authorities monitor COVID-19 spread.</p>
+
+        <div id="alertBox" class="alert"></div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Your name">
+            </div>
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="age" placeholder="25" min="1" max="120">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <select id="gender">
+                <option value="">Select gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+        </div>
+
+        <hr class="section-sep">
+        <div class="form-group">
+            <label>Select Your Symptoms (check all that apply)</label>
+            <div class="symptom-grid">
+                <div class="symptom-item">
+                    <input type="checkbox" id="fever" name="symptoms">
+                    <label for="fever">🌡️ Fever</label>
+                </div>
+                <div class="symptom-item">
+                    <input type="checkbox" id="cough" name="symptoms">
+                    <label for="cough">😮‍💨 Dry Cough</label>
+                </div>
+                <div class="symptom-item">
+                    <input type="checkbox" id="breath" name="symptoms">
+                    <label for="breath">🫁 Shortness of Breath</label>
+                </div>
+                <div class="symptom-item">
+                    <input type="checkbox" id="fatigue" name="symptoms">
+                    <label for="fatigue">😴 Fatigue</label>
+                </div>
+                <div class="symptom-item">
+                    <input type="checkbox" id="bodyache" name="symptoms">
+                    <label for="bodyache">💪 Body Ache</label>
+                </div>
+                <div class="symptom-item">
+                    <input type="checkbox" id="taste" name="symptoms">
+                    <label for="taste">👅 Loss of Taste/Smell</label>
+                </div>
+                <div class="symptom-item">
+                    <input type="checkbox" id="throat" name="symptoms">
+                    <label for="throat">🤒 Sore Throat</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Severity Level</label>
+            <div class="severity-selector">
+                <button class="severity-btn active-mild" onclick="setSeverity('Mild', this)">😐 Mild</button>
+                <button class="severity-btn" onclick="setSeverity('Moderate', this)">😟 Moderate</button>
+                <button class="severity-btn" onclick="setSeverity('Severe', this)">😰 Severe</button>
+            </div>
+            <input type="hidden" id="severity" value="Mild">
+        </div>
+
+        <div class="form-group">
+            <label>Additional Notes</label>
+            <textarea id="notes" placeholder="Any other symptoms or concerns..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="submitSymptoms()">
+            <span id="submitText">Submit Report →</span>
+        </button>
+
+        <!-- Result Box -->
+        <div class="result-box" id="resultBox">
+            <div id="resultEmoji" style="font-size:3rem;margin-bottom:0.75rem"></div>
+            <h3 id="resultTitle"></h3>
+            <p id="resultMsg"></p>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+        <p>© 2024 COVID19 Awareness Portal · This is not a substitute for professional medical advice</p>
+    </div>
+</footer>
+
+<script src="../js/api.js"></script>
+<script>
+let selectedSeverity = 'Mild';
+
+function setSeverity(val, btn) {
+    selectedSeverity = val;
+    document.getElementById('severity').value = val;
+    document.querySelectorAll('.severity-btn').forEach(b => {
+        b.className = 'severity-btn';
+    });
+    btn.classList.add(`active-${val.toLowerCase()}`);
+}
+
+async function submitSymptoms() {
+    const name   = document.getElementById('name').value.trim();
+    const age    = document.getElementById('age').value;
+    const gender = document.getElementById('gender').value;
+    const btn    = document.querySelector('.btn-submit');
+    const text   = document.getElementById('submitText');
+
+    const symptoms = {
+        fever:               document.getElementById('fever').checked,
+        cough:               document.getElementById('cough').checked,
+        shortness_of_breath: document.getElementById('breath').checked,
+        fatigue:             document.getElementById('fatigue').checked,
+        body_ache:           document.getElementById('bodyache').checked,
+        loss_of_taste:       document.getElementById('taste').checked,
+        sore_throat:         document.getElementById('throat').checked,
+    };
+
+    const symCount = Object.values(symptoms).filter(Boolean).length;
+
+    btn.disabled = true;
+    text.textContent = 'Submitting...';
+
+    const res = await api.post('/symptoms', {
+        name, age, gender,
+        ...symptoms,
+        severity: selectedSeverity,
+        notes: document.getElementById('notes').value
+    });
+
+    btn.disabled = false;
+    text.textContent = 'Submit Report →';
+
+    if (res.success) {
+        showAlert('alertBox', '✅ Symptom report submitted successfully!', 'success');
+        showResult(symCount, selectedSeverity);
+    } else {
+        // Show result anyway even if backend is offline
+        showResult(symCount, selectedSeverity);
+    }
+}
+
+function showResult(symCount, severity) {
+    const box = document.getElementById('resultBox');
+    const emoji = document.getElementById('resultEmoji');
+    const title = document.getElementById('resultTitle');
+    const msg   = document.getElementById('resultMsg');
+    box.style.display = 'block';
+    box.className = 'result-box';
+
+    if (severity === 'Severe' || symCount >= 5) {
+        box.classList.add('result-severe');
+        emoji.textContent = '🚨';
+        title.textContent = 'Seek Medical Attention Immediately';
+        title.style.color = 'var(--primary)';
+        msg.textContent   = 'Your symptoms suggest a severe case. Please call your doctor or the national helpline 1075 immediately. Do NOT drive yourself — call for help.';
+    } else if (severity === 'Moderate' || symCount >= 3) {
+        box.classList.add('result-moderate');
+        emoji.textContent = '⚠️';
+        title.textContent = 'Monitor Closely & Consult a Doctor';
+        title.style.color = 'var(--orange)';
+        msg.textContent   = 'You have moderate symptoms. Isolate yourself, rest, stay hydrated, and consult a healthcare professional. Get tested if possible.';
+    } else {
+        box.classList.add('result-mild');
+        emoji.textContent = '✅';
+        title.textContent = 'Mild Symptoms — Stay Home & Rest';
+        title.style.color = 'var(--accent2)';
+        msg.textContent   = 'Your symptoms appear mild. Stay home, rest, drink fluids, and monitor your condition. If symptoms worsen, contact your doctor.';
+    }
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+</script>
+</body>
+</html>
